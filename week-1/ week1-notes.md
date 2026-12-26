@@ -1,43 +1,37 @@
 # Week 1 Lab Notes: Linux & Networking Basics
 
 **Date:** December 25, 2026  
-**Tools Used:** UTM, Ubuntu, Kali Linux, Nmap, Wireshark  
+**Tools Used:** UTM, macOS, Kali Linux, Nmap, Wireshark  
 
 ---
 
 ## 1. Lab Environment Setup
-* **Ubuntu IP Address:** `192.168.64.X` *(replace with your actual IP)*
-* **Kali Linux IP Address:** `192.168.64.Y`
-* **Network Mode:** UTM Shared Network
+* **macOS Host IP Address:** `192.168.64.1`
+* **Kali Linux IP Address:** `192.168.64.3`
+* **Network Mode:** UTM Shared Network (`192.168.64.0/24` subnet)
 
 ---
 
 ## 2. Essential Linux Commands Learned
-Use single backticks for inline commands, or triple backticks for blocks of terminal output:
-
 * `pwd` — Print working directory (shows where I am).
 * `ls -la` — List all files, including hidden ones, with permissions.
 * `ip a` — Check network interfaces and IP addresses.
-
-```bash
-# Example terminal command and output
-mkdir cyber_lab
-cd cyber_lab
-```
+* `hostname -I` — Display the system's active IP address quickly.
 
 ---
 
 ## 3. Nmap Scan & Wireshark Capture
-**Goal:** Scan the Ubuntu VM from Kali and capture the packets in Wireshark.
+**Goal:** Discover active hosts on the local subnet, scan the macOS host from Kali, and capture the traffic in Wireshark.
 
-**Command Run:**
+**Commands Run:**
 ```bash
-nmap -sV 192.168.64.X
+nmap -sn 192.168.64.0/24
+nmap -sV 192.168.64.1
 ```
 
 **Observations:**
-* Write what open ports or services you discovered here.
-* Note what protocol colors or packet types appeared in Wireshark (e.g., TCP SYN packets).
+* **Reconnaissance (Attacker View):** Used `nmap -sn 192.168.64.0/24` to discover active hosts on the `/24` subnet, then ran `nmap -sV 192.168.64.1` against the macOS host and identified three open TCP ports: **53** (DNS), **5000** (AirPlay/UPnP), and **7000** (Apple AirTunes).
+* **Packet Analysis (Defender View):** Monitored Kali's `eth0` network interface in Wireshark during the scan (capturing 2,707+ packets), observing rapid outbound TCP `[SYN]` probes from `192.168.64.3` followed by red TCP `[RST, ACK]` rejections from `192.168.64.1` on closed ports.
 
 **Evidence Screenshot:**
-![Wireshark Nmap Capture](../images/week1-wireshark-scan.png)
+![Wireshark Nmap Capture](../images/refused-port.png)
