@@ -35,3 +35,12 @@ nmap -sV 192.168.64.1
 
 **Evidence Screenshot:**
 ![Wireshark Nmap Capture](../images/refused-port.png)
+## Vulnerability Management: Nessus Essentials Lab Setup
+
+- *Scanner:* Tenable Nessus Essentials (macOS host)
+- *Target:* Kali Linux VM (192.168.64.3)
+- *Scan Type:* Basic Network Scan (Auth: Fail — unauthenticated external scan)
+- *Results:* 1 Medium finding (Plugin #10114 — ICMP Timestamp Request Remote Date Disclosure) and 3 Info findings
+
+![Nessus Unauthenticated Scan](../images/nessus-unauthenticated-list.png)
+![kali_lab_check_plugin](../images/kali_lab_check_plugin.png)
