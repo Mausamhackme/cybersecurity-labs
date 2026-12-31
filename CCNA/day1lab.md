@@ -1,7 +1,10 @@
 # Day 01 Lab: Packet Tracer Introduction & Network Topology
+
 ## Lab Topology Screenshot
 ![Day 01 Packet Tracer Topology](./images_lab/day1.png)
+
 ## Overview
+
 Built a multi-branch enterprise network topology in *Cisco Packet Tracer* connecting a *New York Branch, a **Tokyo Branch, and an external **Attacker* node across the Internet.
 
 ## Topology Components
